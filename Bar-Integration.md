@@ -29,19 +29,7 @@ Waylbar custom modules listen for Real-Time (RT) signals to refresh instantly.
 
 ---
 
-### 2. Polybar (X11)
-Polybar requires IPC to be enabled in your main bar section (`enable-ipc = true@). Note that glyphs may require a specific font index depending on your config.
-
-```ini
-[module/updates]
-type = custom/script
-exec = pmu -t
-interval = 3600
-click-left = pmu -U
-click-right = pmu -c
-```
-
-### 3. tint2 (X11)
+### 2. tint2 (X11)
 `tint2` executors refresh globally when they receive a `SIGUSR1` signal. All `pmt2e` scripts send this automatically.
 
 ```ini
@@ -54,8 +42,10 @@ button_rclick_command = pmu -c
 
 ---
 
-### 4. sfwbar (Wayland)
-`sfwbar` uses triggers to listen for changes. `pmt2e scripts target `realtime4` for updates and `realtime5` for volume.
+### 3. sfwbar (Wayland)
+`sfwbar` uses triggers to listen for changes from Real-Time (RT) signals.
+* `pmu` triggers `realtime4` (Signal 4).
+* `pmvolume` triggers `realtime5` (Signal 5).
 ```ini
 layout {
   button {
