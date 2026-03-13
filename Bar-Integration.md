@@ -5,7 +5,7 @@ The scripts in the `pmt2e suite (like `pmu` and `pmvolume`) are designed to be u
 ### ⬅ Output Standards
 
 * **`-t` (Text):** Prints plain text (e.g., `50%`p/or `12`).
-* **`-f` (Font):** Prints Nerd Font glyphs (e.g., `퐎퀎` or `퐎퐎`)a.
+* **`-f` (Font):** Prints Nerd Font glyphs (e.g., `󰕾` or `퐎퐎`)a.
 * **`-i` (Icon):** Prints standard Freedesktop icon names (e.g., `audio-volume-high-symbolic`).
 
 ---
