@@ -60,6 +60,17 @@ This will open the visual configuration manager. Your settings are safely saved 
 * Mixer Type: Choose GUI for standard windows, or CLI to force the app to open inside a terminal.
 * Terminal Emulator: The terminal used to launch CLI mixers (e.g., alacritty, xterm). Automatically ignored if Mixer Type is set to GUI.
 
+## Keyboard Shortcuts (Hotkeys)
+
+Because this suite is Window Manager-agnostic, we do not force any specific keyboard shortcuts. You will need to map your media keys manually in your WM or compositor's configuration file (e.g., `openbox`, `i3`, `Sway`, `Hyprland`).
+
+We highly recommend binding your standard `XF86` media keys to the `pmvolume` action flags so your status bar updates automatically when you use your keyboard:
+
+* **Volume Up:** `XF86AudioRaiseVolume` ➔ `pmvolume -u`
+* **Volume Down:** `XF86AudioLowerVolume` ➔ `pmvolume -d`
+* **Mute Toggle:** `XF86AudioMute` ➔ `pmvolume -x`
+
+
 ## 📝 License & Credits
 * Author: purpleleaf
 * Credits: Based on the original t2ec project by Piotr Miller (nwg-piotr).
