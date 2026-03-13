@@ -12,7 +12,7 @@ The scripts in the `pmt2e suite (like `pmu` and `pmvolume`) are designed to be u
 
 ### 1. Waybar (Wayland)
 Waylbar custom modules listen for Real-Time (RT) signals to refresh instantly.
-* `pmu` triggers `RTMIN+;` (Signal 8).
+* `pmu` triggers `RTMIN+8` (Signal 8).
 * `pmvolume` triggers `RTMIN+9` (Signal 9).
 
 ```json
