@@ -1,4 +1,5 @@
 * [[Home]]
-* [[pmu]]
-  * [[Configuration Guide|Configuration-Guide]]
-* [[pmvolume]]
+   * [[Bar Integration|Bar-Integration]]
+   * [[pmu]]
+     * [[Configuration|Configuration-Guide]]
+   * [[pmvolume]]
