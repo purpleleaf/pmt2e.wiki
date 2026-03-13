@@ -1,6 +1,4 @@
-# pmvolume
-
-**PMT2e Volume Executor** is a highly optimized, POSIX-compliant ALSA volume monitor and controller designed for lightweight Linux panels (like tint2, polybar, or lemonbar). 
+# PMT2e Volume Executor** is a highly optimized, POSIX-compliant ALSA volume monitor and controller designed for lightweight Linux panels (like tint2, polybar, or lemonbar). 
 
 It acts as both a silent backend for polling volume states and a fully-featured GUI toolkit for managing your ALSA configurations, soundcards, and audio mixers without needing heavy desktop environment daemons.
 
