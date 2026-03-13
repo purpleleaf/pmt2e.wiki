@@ -39,8 +39,7 @@ exec = pmu -t
 interval = 3600
 click-left = pmu -U
 click-right = pmu -c
-```J
----
+```
 
 ### 3. tint2 (X11)
 `tint2` executors refresh globally when they receive a `SIGUSR1` signal. All `pmt2e` scripts send this automatically.
