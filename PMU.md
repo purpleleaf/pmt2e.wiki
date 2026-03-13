@@ -51,7 +51,7 @@ For custom commands or unsupported distributions (like NixOS or XBPS), you can m
 * `upgrade_cmd`: Define the command to perform the actual upgrade.
 
 > [!TIP]
-> For a full list of variables and examples for custom distros, visit our [Full Configuration Guide](https://github.com/YOUR_USERNAME/YOUR_REPO/wiki/Configuration-Guide).
+> For a full list of variables and examples for custom distros, visit our [Full Configuration Guide](https://github.com/purpleleaf/pmt2e/wiki/Configuration-Guide).
 
 **Available Settings:**
 * **Update Command:** The command used to check for updates (e.g., `apt list --upgradable`).
