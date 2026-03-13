@@ -20,8 +20,8 @@ Waylbar custom modules listen for Real-Time (RT) signals to refresh instantly.
     "custom/updates": {
         "exec": "pmu -f",
         "interval": 3600,
-        "on-click": "pmu -U",
-        "on-click-right": "pmu -c",
+        "on-click": "pmu -m",
+        "on-click-right": "pmu -n",
         "signal": 8
     }
 }
@@ -36,8 +36,8 @@ Waylbar custom modules listen for Real-Time (RT) signals to refresh instantly.
 # Example Executor for pmu
 execp_command = pmu -f
 execp_interval = 3600
-button_lclick_command = pmu -U
-button_rclick_command = pmu -c
+button_lclick_command = pmu -m
+button_rclick_command = pmu -n
 ```
 
 ---
@@ -51,8 +51,8 @@ layout {
   button {
     value = Exec("pmu -f")
     trigger = "realtime4"
-    action[LeftClick] = Exec("pmu -U")
-    action[RightClick] = Exec("pmu -c")
+    action[LeftClick] = Exec("pmu -m")
+    action[RightClick] = Exec("pmu -n")
   }
 }
 ```
