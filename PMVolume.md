@@ -5,7 +5,7 @@ It acts as both a silent backend for polling volume states and a fully-featured 
 
 ## ✨ Features
 * **Zero-Daemon Architecture:** Purely script-based. Runs instantly and exits.
-* **POSIX / BusyBox Compliant:** Carefully engineered awk and sh logic to survive minimal environments without GNU extensions.
+* **POSIX / BusyBox Compliant:** can run on minimal environments without GNU extensions.
 * **Integrated GUIs:** Uses yad to provide a graphical Settings Manager and a Default Sound Card Selector.
 * **Auto-Routing:** Automatically detects active ALSA channels and writes ~/.asoundrc configs dynamically.
 * **Panel Ready:** Outputs raw text, Nerd Font glyphs, or standard Freedesktop SVG icon names for easy panel integration.
@@ -47,7 +47,7 @@ Run pmvolume from your terminal or bind it to your panel's click events. If no o
 | -m | Generate a jgmenu pipe for a context menu |
 
 ## ⚙️ Configuration
-You do not need to edit the script to change your settings. Simply run:
+You do not need to edit the script to change your settings. Configure a mouse click action to run pmvolume -m, then from menu select 'Configuration', or in terminal simply run:
 pmvolume -c
 
 This will open the visual configuration manager. Your settings are safely saved to:
@@ -73,5 +73,5 @@ We highly recommend binding your standard `XF86` media keys to the `pmvolume` ac
 
 ## 📝 License & Credits
 * Author: purpleleaf
-* Credits: Based on the original t2ec project by Piotr Miller (nwg-piotr).
+* Credits: original idea from t2ec project by Piotr Miller (nwg-piotr).
 * License: GPL-3.0
