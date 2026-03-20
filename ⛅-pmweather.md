@@ -1,4 +1,4 @@
-#PMT2e Weather Agent
+# PMT2e Weather Agent
 
 is a unified, multilingual, and highly accurate weather monitor for your panel. It relies on the free Open-Meteo API and uses `jq` to parse data dynamically. 
 
