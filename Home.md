@@ -148,14 +148,6 @@ scroll_down = pmvolume -d
 
 While the concepts above apply to the entire toolkit, each script has its own unique features, specific action flags (like `-u` for up, `-d` for down), and required dependencies.
 
-For detailed instructions, specific configurations, and a full list of available commands, please check the dedicated Wiki page for each component:
+For detailed instructions, specific configurations, and a full list of available commands, please check the dedicated Wiki page for each component.
 
-* [pmupdater Configuration](Link-to-pmupdater-page)
-* [pmweather Configuration](Link-to-pmweather-page)
-* [pmbattery Configuration](Link-to-pmbattery-page)
-* [pmvolume Configuration](Link-to-pmvolume-page)
-* [pmbrightness Configuration](Link-to-pmbrightness-page)
-* [pmnetwork Configuration](Link-to-pmnetwork-page)
-* [pmdesktop Configuration](Link-to-pmdesktop-page)
-
-*Tip: You can always run `scriptname -h` in your terminal to instantly read the built-in help manual.*
+*💡Tip: You can always run `scriptname -h` in your terminal to instantly read the built-in help manual.*
