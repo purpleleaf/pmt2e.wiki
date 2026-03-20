@@ -1,6 +1,4 @@
-# `Poor Man Updater`
-
-is a universal update agent designed for your panel. It natively supports Arch Linux (official repositories and AUR) and Flatpak, but can be easily configured to work with any other distribution (like Debian/Ubuntu or Fedora) via custom commands.
+`pmupdater` is a universal update agent designed for your panel. It natively supports Arch Linux (official repositories and AUR) and Flatpak, but can be easily configured to work with any other distribution (like Debian/Ubuntu or Fedora) via custom commands.
 
 It intelligently caches update checks to avoid spamming repository servers and provides a seamless graphical way to manage, list, and install updates.
 
@@ -37,12 +35,74 @@ Unlike other scripts where the output flag alone is enough for polling, `pmupdat
 
 ---
 
-## 🛠️ 3. Panel Integration Examples
+## 🖥️ 3. The Output System (Displaying Data)
 
-Since checking for updates involves network requests to external servers, **it is highly recommended to set a large polling interval, such as 3600 seconds (1 hour) or more**. The script already handles its own internal cooldown cache to prevent server spam, but a high interval ensures your system resources remain completely free.
+To display pending updates on your panel, start by defining the output flag. 
 
-### Integration in `tint2`
-Copy this complete block into your `tint2rc`. It uses the `-u -i` flags for polling the icon, and `-m` / `-n` for mouse interactions.
+**Example for `tint2`:**
+```ini
+#-------------------------------------
+# Executor 1 (Updater)
+execp = pmupdater -u -i
+```
+
+**Example for `Waybar`:**
+```json
+"custom/pmupdater": {
+    "exec": "pmupdater -u -f"
+}
+```
+
+**Example for `sfwbar`:**
+```ini
+module("pmupdater") {
+    Command = "pmupdater -u -i"
+}
+```
+
+---
+
+## 🖱️ 4. The Interaction System (Mouse Clicks & Menus)
+
+Bind your mouse clicks to interact with the updates. We recommend `-m` to open the main menu and `-n` to quickly view the list of upgradable packages.
+
+**Example for `tint2`:** Add the click commands to your block:
+```ini
+#-------------------------------------
+# Executor 1 (Updater)
+execp = pmupdater -u -i
+left_click = pmupdater -m
+right_click = pmupdater -n
+```
+
+**Example for `Waybar`:**
+```json
+"custom/pmupdater": {
+    "exec": "pmupdater -u -f",
+    "on-click": "pmupdater -m",
+    "on-click-right": "pmupdater -n"
+}
+```
+
+**Example for `sfwbar`:**
+```ini
+module("pmupdater") {
+    Command = "pmupdater -u -i"
+    Action[LeftClick] = "pmupdater -m"
+    Action[RightClick] = "pmupdater -n"
+}
+```
+
+---
+
+## 🧩 5. Putting it all together: Complete Integration
+
+Since checking for updates involves network requests to external servers, **it is highly recommended to set a large polling interval, such as 3600 seconds (1 hour) or more**. The script already handles its own internal cooldown cache to prevent server spam.
+
+### Complete `tint2` block:
+`pmupdater` is designed to show a "Checking..." status before displaying the final result. To make this two-step animation work perfectly in `tint2`, you must use a specific combination of settings:
+* `execp_continuous = 1` tells `tint2` to read the script's output in real-time line-by-line (showing the animation).
+* `execp_interval = 3600` tells `tint2` to wait exactly 1 hour *after* the script finishes before restarting it.
 
 ```ini
 #-------------------------------------
@@ -51,16 +111,17 @@ execp = pmupdater -u -i
 execp_interval = 3600
 execp_has_icon = 1
 execp_cache_icon = 1
-execp_continuous = 0
+execp_continuous = 1
 execp_markup = 1
 left_click = pmupdater -m
 right_click = pmupdater -n
 ```
 *(⚠️ **Remember:** If you use `-u -t` or `-u -f` instead of `-i`, you must set `execp_has_icon = 0` and remove `execp_cache_icon`).*
 
-### Integration in `Waybar`
-Add this custom module to your config. Waybar updates can also be triggered immediately by the script via signal (`"signal": 8`) after you perform an upgrade or clean the cache.
+### Complete `Waybar` block:
+*(Note: Panels like Waybar and sfwbar process the entire script output at once when it finishes. Currently, this might result in the "Checking" output showing on the bar and the final result in the tooltip. A future update to the script will streamline this for non-tint2 panels).*
 
+Waybar updates can also be triggered immediately by the script via signal (`"signal": 8`) after you perform an upgrade or clean the cache.
 ```json
 "custom/pmupdater": {
     "exec": "pmupdater -u -f",
@@ -72,9 +133,8 @@ Add this custom module to your config. Waybar updates can also be triggered imme
 }
 ```
 
-### Integration in `sfwbar`
-Add the following module to your sfwbar configuration file. Note that sfwbar uses milliseconds for its interval (3600000 ms = 1 hour).
-
+### Complete `sfwbar` block:
+Note that sfwbar uses milliseconds for its interval (3600000 ms = 1 hour).
 ```ini
 module("pmupdater") {
     Command = "pmupdater -u -i"
@@ -86,7 +146,7 @@ module("pmupdater") {
 
 ---
 
-## ⚙️ 4. Advanced Configuration (Non-Arch Distros & Flatpak)
+## ⚙️ 6. Advanced Configuration (Non-Arch Distros & Flatpak)
 
 On its first run, the script creates a configuration file located at `~/.config/pmt2e/pmupadater.conf`.
 You don't need to touch it if you use Arch Linux with a standard setup, but you can edit it to override the default behavior:
