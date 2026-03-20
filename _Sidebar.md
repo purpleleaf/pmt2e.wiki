@@ -15,7 +15,7 @@
 ---
 
 ### 🎨 Design
-* [[🎨 Theming & Customization]]
+* [[🖌️ Theming & Customization]]
 
 ---
 
