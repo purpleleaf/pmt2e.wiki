@@ -1,4 +1,4 @@
-`pmupdater` is a universal update agent designed for your panel. It natively supports Arch Linux (official repositories and AUR) and Flatpak, but can be easily configured to work with any other distribution (like Debian/Ubuntu or Fedora) via custom commands.
+`Poor Man Updater` is a universal update agent designed for your panel. It natively supports Arch Linux (official repositories and AUR) and Flatpak, but can be easily configured to work with any other distribution (like Debian/Ubuntu or Fedora) via custom commands.
 
 It intelligently caches update checks to avoid spamming repository servers and provides a seamless graphical way to manage, list, and install updates.
 
