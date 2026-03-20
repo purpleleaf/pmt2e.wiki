@@ -1,6 +1,6 @@
-# ⛅ pmweather (PMT2e Weather Agent)
+#PMT2e Weather Agent
 
-`pmweather` is a unified, multilingual, and highly accurate weather monitor for your panel. It relies on the free Open-Meteo API and uses `jq` to parse data dynamically. 
+is a unified, multilingual, and highly accurate weather monitor for your panel. It relies on the free Open-Meteo API and uses `jq` to parse data dynamically. 
 
 It comes with a smart GUI that helps you search for your exact location (via OpenStreetMap) and allows you to customize measurement units and icon styles (coloured or monochrome). The script fully translates its output based on your system language.
 
