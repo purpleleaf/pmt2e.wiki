@@ -1,4 +1,4 @@
-# 🔄 pmupdater (Poor Man Updater)
+# 🔄 Poor Man Updater
 
 `pmupdater` is a universal update agent designed for your panel. It natively supports Arch Linux (official repositories and AUR) and Flatpak, but can be easily configured to work with any other distribution (like Debian/Ubuntu or Fedora) via custom commands.
 
