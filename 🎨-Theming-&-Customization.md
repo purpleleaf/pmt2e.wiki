@@ -1,10 +1,8 @@
-# The **pmt2e** 
-
-suite is designed to be "style-agnostic." Whether you love colorful Material icons or minimalist Nerd Font glyphs, you can change the look of your panel in seconds.
+The **pmt2e** suite is designed to be "style-agnostic." Whether you love colorful Material icons or minimalist Nerd Font glyphs, you can change the look of your panel in seconds.
 
 ---
 
-## 🖼️ 1. Working with SVG Icons
+# 🖼️ 1. Working with SVG Icons
 By default, scripts with the `-i` flag look for icons in:
 `/usr/share/pmt2e/icons/` (or specific subfolders for weather).
 
@@ -13,7 +11,7 @@ By default, scripts with the `-i` flag look for icons in:
 
 ---
 
-## 🔡 2. Nerd Fonts & Glyphs
+# 🔡 2. Nerd Fonts & Glyphs
 If you use the `-f` flag, the scripts output high-quality Unicode glyphs. To see them correctly, ensure your panel is using a **Nerd Font** (e.g., *JetBrainsMono Nerd Font*).
 
 ### How to colorize Glyphs
@@ -36,7 +34,7 @@ Target the specific module in your `style.css`:
 
 ---
 
-## 🔔 3. Notification Styles
+# 🔔 3. Notification Styles
 All scripts use `dunstify` for popups. You can customize the look of these alerts (width, colors, progress bar style) by editing your `dunstrc` file.
 * Our scripts use the `stack-tag` (e.g., `volume`, `brightness`) so that new notifications replace old ones instead of filling up your screen.
 * The progress bars in notifications (for Volume and Brightness) are handled natively by Dunst via the `value` hint.
