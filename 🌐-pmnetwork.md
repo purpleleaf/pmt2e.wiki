@@ -1,6 +1,6 @@
-#PMT2e Network Agent
+# PMT2e Network Agent
 
-`pmnetwork` is a lightweight, strict-verticality network monitor for your panel. It automatically detects your active connection (Wired or WiFi) and translates the signal strength into dynamic icons or Nerd Font glyphs. 
+is a lightweight, strict-verticality network monitor for your panel. It automatically detects your active connection (Wired or WiFi) and translates the signal strength into dynamic icons or Nerd Font glyphs. 
 
 It natively supports both **Linux** (`iproute2`) and **BSD** (`ifconfig`/`route`) architectures, making it incredibly versatile. It also features a built-in configuration tool to bridge the panel with your favorite Network Manager (GUI or CLI).
 
