@@ -140,7 +140,7 @@ left_click = pmvolume -m
 scroll_up = pmvolume -u
 scroll_down = pmvolume -d
 ```
-*(⚠️ **Crucial Note:** The variables `execp_has_icon` and `execp_cache_icon` must be set to `1` **only** if you are using the `-i` flag. If you prefer to output text (`-t`) or font glyphs (`-f`), you must set `execp_has_icon = 0` and remove `execp_cache_icon`, otherwise `tint2` will fail to display the output).*
+*⚠️ The variables `execp_has_icon` and `execp_cache_icon` must be set to `1` **only** if you are using the `-i` flag. If you prefer to output text (`-t`) or font glyphs (`-f`), you must set `execp_has_icon = 0` and remove `execp_cache_icon`, otherwise `tint2` will fail to display the output.*
 
 ---
 
@@ -150,4 +150,4 @@ While the concepts above apply to the entire toolkit, each script has its own un
 
 For detailed instructions, specific configurations, and a full list of available commands, please check the dedicated Wiki page for each component.
 
-*💡Tip: You can always run `scriptname -h` in your terminal to instantly read the built-in help manual.*
+*💡 Tip: You can always run `scriptname -h` in your terminal to instantly read the built-in help manual.*
