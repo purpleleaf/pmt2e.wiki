@@ -149,7 +149,7 @@ module("pmdesktop") {
 `pmdesktop` features two powerful management tools:
 
 ### The Switcher Menu (`-m`)
-Triggering `pmdesktop -m` opens a dynamic `jgmenu` that detects how many desktops you have. It shows a list where the current workspace is marked with a "●" and the others with a "○". It also provides a shortcut to the GUI settings.
+Triggering `pmdesktop -m` opens a dynamic `jgmenu` that detects how many desktops you have. It shows a list where the current workspace is marked with a "●" and the others with a "○", allowing to switch to another desktop. It also provides a shortcut to the GUI settings.
 
 ### Desktop Settings GUI (`-G`)
 If you are using **Openbox**, running `pmdesktop -G` launches a `yad` form that allows you to change the total number of desktops (up to 10). 
