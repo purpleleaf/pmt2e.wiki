@@ -20,13 +20,12 @@ These flags tell the script *how* to format the output for the bar:
 **Example for `tint2`:**
 * **If using the `tint2conf` GUI:** Go to your Executor settings and type `pmvolume -i` in the **Command** field.
 * **If editing `tint2rc` manually:** Add the following line to your executor block:
-    ```ini
-    execp = pmvolume -i
-    ```
+```ini
+execp = pmvolume -i
+```
 
 **Example for `Waybar`:**
 ```json
-// Displaying volume text or glyph in a custom module
 "custom/pmvolume": {
     "exec": "pmvolume -t",
     "interval": 2
@@ -35,7 +34,6 @@ These flags tell the script *how* to format the output for the bar:
 
 **Example for `sfwbar`:**
 ```ini
-# Displaying a volume icon in an exec module
 module("pmvolume") {
     Command = "pmvolume -i"
 }
@@ -51,24 +49,26 @@ The most important and universal action flag is **`-m` (Menu)**.
 When you bind a mouse click (left, right, or middle) to `scriptname -m`, it will launch a lightweight, interactive `jgmenu` or a `yad` GUI. From there, you can access settings, view detailed information, or trigger specific actions without touching the terminal.
 
 **Example for `tint2`:**
-* **If using the `tint2conf` GUI:** Type `pmvolume -m` in the **Left click command** field.
-* **If editing `tint2rc` manually:** Add the following line:
-    ```ini
-    left_click = pmvolume -m
-    ```
+* **If using the `tint2conf` GUI:** Keep the Command field as before, and type `pmvolume -m` in the **Left click command** field.
+* **If editing `tint2rc` manually:**
+```ini
+execp = pmvolume -i
+left_click = pmvolume -m
+```
 
 **Example for `Waybar`:**
 ```json
-// Open the volume menu on left click
 "custom/pmvolume": {
+    "exec": "pmvolume -t",
+    "interval": 2,
     "on-click": "pmvolume -m"
 }
 ```
 
 **Example for `sfwbar`:**
 ```ini
-# Open the volume menu on left click
 module("pmvolume") {
+    Command = "pmvolume -i"
     Action[LeftClick] = "pmvolume -m"
 }
 ```
@@ -80,19 +80,24 @@ module("pmvolume") {
 Some scripts in the pmt2e family (specifically `pmvolume` and `pmbrightness`) are designed to be highly dynamic:
 
 * **Mouse Wheel:** You can bind the scroll wheel over the panel icon to raise or lower the volume/brightness smoothly.
-* **Keyboard Shortcuts:** You can map the scripts directly to your laptop's multimedia keys (e.g., `XF86AudioRaiseVolume`, `XF86MonBrightnessUp`) in your Window Manager's configuration file (like `rc.xml` for Openbox). 
+* **Keyboard Shortcuts:** You can map the scripts directly to your laptop's multimedia keys (e.g., `XF86AudioRaiseVolume`) in your Window Manager's configuration file (like `rc.xml` for Openbox). 
 
 *Example of a mouse wheel binding in `tint2`:*
-* **If using the `tint2conf` GUI:** Type `pmvolume -u` in the **Scroll up command** field, and `pmvolume -d` in the **Scroll down command** field.
+* **If using the `tint2conf` GUI:** Add `pmvolume -u` in the **Scroll up command** field, and `pmvolume -d` in the **Scroll down command** field.
 * **If editing `tint2rc` manually:**
-    ```ini
-    scroll_up = pmvolume -u
-    scroll_down = pmvolume -d
-    ```
+```ini
+execp = pmvolume -i
+left_click = pmvolume -m
+scroll_up = pmvolume -u
+scroll_down = pmvolume -d
+```
 
 *Example of a mouse wheel binding in `Waybar`:*
 ```json
 "custom/pmvolume": {
+    "exec": "pmvolume -t",
+    "interval": 2,
+    "on-click": "pmvolume -m",
     "on-scroll-up": "pmvolume -u",
     "on-scroll-down": "pmvolume -d"
 }
@@ -101,10 +106,33 @@ Some scripts in the pmt2e family (specifically `pmvolume` and `pmbrightness`) ar
 *Example of a mouse wheel binding in `sfwbar`:*
 ```ini
 module("pmvolume") {
+    Command = "pmvolume -i"
+    Action[LeftClick] = "pmvolume -m"
     Action[ScrollUp] = "pmvolume -u"
     Action[ScrollDown] = "pmvolume -d"
 }
 ```
+
+---
+
+### 🧩 Putting it all together: A complete `tint2` executor block
+If you are editing `tint2rc` manually, a fully configured executor requires a few extra standard variables to tell `tint2` how to handle the icon and the polling. Here is a complete block you can use as a template:
+
+```ini
+#-------------------------------------
+# Executor 1 (Volume)
+execp = pmvolume -i
+execp_interval = 2
+execp_has_icon = 1
+execp_cache_icon = 1
+execp_continuous = 0
+execp_markup = 1
+left_click = pmvolume -m
+right_click = pmvolume -m
+scroll_up = pmvolume -u
+scroll_down = pmvolume -d
+```
+*(Note: if you use `-t` or `-f` instead of `-i`, remember to set `execp_has_icon = 0`)*
 
 ---
 
