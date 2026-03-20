@@ -1,6 +1,6 @@
 # ⚙️ General Usage & Core Concepts
 
-Welcome to the **pmt2e** ecosystem! Because all our scripts share the same underlying logic and POSIX-compliant architecture, once you learn how to configure one script, you know how to use them all.
+Welcome to the **pmt2e** ecosystem! Because all our scripts share the same underlying logic, once you learn how to configure one script, you know how to use them all.
 
 This page explains the universal flags and the basic concepts you need to integrate `pmupdater`, `pmvolume`, `pmweather`, and the others into your panel.
 
@@ -17,10 +17,28 @@ These flags tell the script *how* to format the output for the bar:
 * **`-f` (Font Glyph):** The script outputs a specific character/icon from a **Nerd Font** (e.g., 󰕾, 󰃠). 
     * *Note:* To use this, you must have a Nerd Font installed on your system and set as the active font for that specific executor in your panel's settings.
 
-**Example for `tint2rc` (Output):**
+**Example for `tint2`:**
+* **If using the `tint2conf` GUI:** Go to your Executor settings and type `pmvolume -i` in the **Command** field.
+* **If editing `tint2rc` manually:** Add the following line to your executor block:
+    ```ini
+    execp = pmvolume -i
+    ```
+
+**Example for `Waybar`:**
+```json
+// Displaying volume text or glyph in a custom module
+"custom/pmvolume": {
+    "exec": "pmvolume -t",
+    "interval": 2
+}
+```
+
+**Example for `sfwbar`:**
 ```ini
-# Displaying a volume icon
-execp = pmvolume -i
+# Displaying a volume icon in an exec module
+module("pmvolume") {
+    Command = "pmvolume -i"
+}
 ```
 
 ---
@@ -32,10 +50,27 @@ Showing data is only half the job. To interact with the modules, you need to bin
 The most important and universal action flag is **`-m` (Menu)**.
 When you bind a mouse click (left, right, or middle) to `scriptname -m`, it will launch a lightweight, interactive `jgmenu` or a `yad` GUI. From there, you can access settings, view detailed information, or trigger specific actions without touching the terminal.
 
-**Example for `tint2rc` (Interaction):**
+**Example for `tint2`:**
+* **If using the `tint2conf` GUI:** Type `pmvolume -m` in the **Left click command** field.
+* **If editing `tint2rc` manually:** Add the following line:
+    ```ini
+    left_click = pmvolume -m
+    ```
+
+**Example for `Waybar`:**
+```json
+// Open the volume menu on left click
+"custom/pmvolume": {
+    "on-click": "pmvolume -m"
+}
+```
+
+**Example for `sfwbar`:**
 ```ini
 # Open the volume menu on left click
-left_click = pmvolume -m
+module("pmvolume") {
+    Action[LeftClick] = "pmvolume -m"
+}
 ```
 
 ---
@@ -47,10 +82,28 @@ Some scripts in the pmt2e family (specifically `pmvolume` and `pmbrightness`) ar
 * **Mouse Wheel:** You can bind the scroll wheel over the panel icon to raise or lower the volume/brightness smoothly.
 * **Keyboard Shortcuts:** You can map the scripts directly to your laptop's multimedia keys (e.g., `XF86AudioRaiseVolume`, `XF86MonBrightnessUp`) in your Window Manager's configuration file (like `rc.xml` for Openbox). 
 
-*Example of a mouse wheel binding in tint2:*
+*Example of a mouse wheel binding in `tint2`:*
+* **If using the `tint2conf` GUI:** Type `pmvolume -u` in the **Scroll up command** field, and `pmvolume -d` in the **Scroll down command** field.
+* **If editing `tint2rc` manually:**
+    ```ini
+    scroll_up = pmvolume -u
+    scroll_down = pmvolume -d
+    ```
+
+*Example of a mouse wheel binding in `Waybar`:*
+```json
+"custom/pmvolume": {
+    "on-scroll-up": "pmvolume -u",
+    "on-scroll-down": "pmvolume -d"
+}
+```
+
+*Example of a mouse wheel binding in `sfwbar`:*
 ```ini
-scroll_up = pmvolume -u
-scroll_down = pmvolume -d
+module("pmvolume") {
+    Action[ScrollUp] = "pmvolume -u"
+    Action[ScrollDown] = "pmvolume -d"
+}
 ```
 
 ---
@@ -59,7 +112,7 @@ scroll_down = pmvolume -d
 
 While the concepts above apply to the entire toolkit, each script has its own unique features, specific action flags (like `-u` for up, `-d` for down), and required dependencies.
 
-For detailed instructions, specific `tint2rc` examples, and a full list of available commands, please check the dedicated Wiki page for each component:
+For detailed instructions, specific configurations, and a full list of available commands, please check the dedicated Wiki page for each component:
 
 * [pmupdater Configuration](Link-to-pmupdater-page)
 * [pmweather Configuration](Link-to-pmweather-page)
