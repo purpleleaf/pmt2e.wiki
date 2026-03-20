@@ -1,1 +1,72 @@
--
+# ⚙️ General Usage & Core Concepts
+
+Welcome to the **pmt2e** ecosystem! Because all our scripts share the same underlying logic and POSIX-compliant architecture, once you learn how to configure one script, you know how to use them all.
+
+This page explains the universal flags and the basic concepts you need to integrate `pmupdater`, `pmvolume`, `pmweather`, and the others into your panel.
+
+---
+
+## 1. The Output System (Displaying Data)
+
+To display information on your panel (like `tint2`, `Waybar`, or `sfwbar`), the script must run in the background (polling). You must configure your panel to execute the script using **only one** of the three output flags. 
+
+These flags tell the script *how* to format the output for the bar:
+
+* **`-i` (Icon):** The script outputs the absolute path to an image file (e.g., an SVG or PNG icon) or a standard icon name. This is the standard choice for `tint2` image executors.
+* **`-t` (Text):** The script outputs plain, human-readable text (e.g., `Vol: 50%` or `Temp: 22°C`). Perfect for minimalist setups or text-only panel modules.
+* **`-f` (Font Glyph):** The script outputs a specific character/icon from a **Nerd Font** (e.g., 󰕾, 󰃠). 
+    * *Note:* To use this, you must have a Nerd Font installed on your system and set as the active font for that specific executor in your panel's settings.
+
+**Example for `tint2rc` (Output):**
+```ini
+# Displaying a volume icon
+execp = pmvolume -i
+```
+
+---
+
+## 2. The Interaction System (Mouse Clicks & Menus)
+
+Showing data is only half the job. To interact with the modules, you need to bind your panel's mouse click events to the **Action flags**.
+
+The most important and universal action flag is **`-m` (Menu)**.
+When you bind a mouse click (left, right, or middle) to `scriptname -m`, it will launch a lightweight, interactive `jgmenu` or a `yad` GUI. From there, you can access settings, view detailed information, or trigger specific actions without touching the terminal.
+
+**Example for `tint2rc` (Interaction):**
+```ini
+# Open the volume menu on left click
+left_click = pmvolume -m
+```
+
+---
+
+## 3. Advanced Controls: Mouse Wheel & Multimedia Keys
+
+Some scripts in the pmt2e family (specifically `pmvolume` and `pmbrightness`) are designed to be highly dynamic:
+
+* **Mouse Wheel:** You can bind the scroll wheel over the panel icon to raise or lower the volume/brightness smoothly.
+* **Keyboard Shortcuts:** You can map the scripts directly to your laptop's multimedia keys (e.g., `XF86AudioRaiseVolume`, `XF86MonBrightnessUp`) in your Window Manager's configuration file (like `rc.xml` for Openbox). 
+
+*Example of a mouse wheel binding in tint2:*
+```ini
+scroll_up = pmvolume -u
+scroll_down = pmvolume -d
+```
+
+---
+
+## 📚 Script-Specific Documentation
+
+While the concepts above apply to the entire toolkit, each script has its own unique features, specific action flags (like `-u` for up, `-d` for down), and required dependencies.
+
+For detailed instructions, specific `tint2rc` examples, and a full list of available commands, please check the dedicated Wiki page for each component:
+
+* [pmupdater Configuration](Link-to-pmupdater-page)
+* [pmweather Configuration](Link-to-pmweather-page)
+* [pmbattery Configuration](Link-to-pmbattery-page)
+* [pmvolume Configuration](Link-to-pmvolume-page)
+* [pmbrightness Configuration](Link-to-pmbrightness-page)
+* [pmnetwork Configuration](Link-to-pmnetwork-page)
+* [pmdesktop Configuration](Link-to-pmdesktop-page)
+
+*Tip: You can always run `scriptname -h` in your terminal to instantly read the built-in help manual.*
