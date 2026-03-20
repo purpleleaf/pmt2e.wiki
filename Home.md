@@ -6,7 +6,7 @@ This page explains the universal flags and the basic concepts you need to integr
 
 ---
 
-## 1. The Output System (Displaying Data)
+## 🖥️ 1. The Output System (Displaying Data)
 
 To display information on your panel (like `tint2`, `Waybar`, or `sfwbar`), the script must run in the background (polling). You must configure your panel to execute the script using **only one** of the three output flags. 
 
@@ -41,7 +41,7 @@ module("pmvolume") {
 
 ---
 
-## 2. The Interaction System (Mouse Clicks & Menus)
+## 🖱️ 2. The Interaction System (Mouse Clicks & Menus)
 
 Showing data is only half the job. To interact with the modules, you need to bind your panel's mouse click events to the **Action flags**.
 
@@ -75,7 +75,7 @@ module("pmvolume") {
 
 ---
 
-## 3. Advanced Controls: Mouse Wheel & Multimedia Keys
+## 🎛️ 3. Advanced Controls: Mouse Wheel & Multimedia Keys
 
 Some scripts in the pmt2e family (specifically `pmvolume` and `pmbrightness`) are designed to be highly dynamic:
 
@@ -113,9 +113,7 @@ module("pmvolume") {
 }
 ```
 
----
-
-### 🧩 Putting it all together: A complete `tint2` executor block
+### Putting it all together: A complete `tint2` executor block
 If you are editing `tint2rc` manually, a fully configured executor requires a few extra standard variables to tell `tint2` how to handle the icon and the polling. Here is a complete block you can use as a template:
 
 ```ini
