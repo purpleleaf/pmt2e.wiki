@@ -1,6 +1,5 @@
 ### 📖 Documentation
-* [[Home]]
-* [[⚙️ General Usage & Core Concepts]]
+* ⚙️ [[Home]]
 
 ---
 
