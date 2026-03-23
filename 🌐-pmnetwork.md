@@ -1,4 +1,4 @@
-# 🛠️ PMT2e Network Agent - Manual
+# PoorMan Network Agent - Manual
 
 `pmnetwork` is a lightweight, strict-verticality network monitor for your panel. It automatically detects your active connection (Wired or WiFi) and translates the signal strength into dynamic icons or Nerd Font glyphs. 
 
