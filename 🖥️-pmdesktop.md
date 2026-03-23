@@ -1,6 +1,6 @@
-# PMT2e Workspace Agent
+# PoorMan Workspace Agent - Manual
 
-is a workspace manager designed to switch and manage virtual desktops. While it works with any window manager via `wmctrl`, it features special deep integration for **Openbox**, allowing you to change the total number of available desktops persistently by modifying your `rc.xml` configuration on the fly.
+`pmdesktop` is a workspace manager designed to switch and manage virtual desktops. While it works with any window manager via `wmctrl`, it features special deep integration for **Openbox**, allowing you to change the total number of available desktops persistently by modifying your `rc.xml` configuration on the fly.
 
 ---
 
@@ -15,7 +15,7 @@ To use all the features of `pmdesktop`, ensure the following packages are instal
 
 ## 🚩 2. Available Flags
 
-`pmdesktop` allows you to navigate workspaces using the mouse wheel (Up/Down) or select them directly via a menu.
+`pmdesktop` allows you to navigate workspaces using the mouse wheel or select them directly via an interactive menu.
 
 ### Output Flags (For Panel Polling)
 * **`-t`**: Outputs plain text (e.g., `1/4`). **[DEFAULT]**
@@ -34,7 +34,7 @@ To use all the features of `pmdesktop`, ensure the following packages are instal
 
 ## 🖥️ 3. The Output System (Displaying Data)
 
-Set up the polling output to see which workspace you are currently on. 
+To display the current workspace on your panel, set up the polling output. Choose **one** output format (`-i`, `-t`, or `-f`).
 
 **Example for `tint2`:**
 ```ini
@@ -51,23 +51,19 @@ execp = pmdesktop -t
 ```
 
 **Example for `sfwbar`:**
-```ini
-module("pmdesktop") {
-    Command = "pmdesktop -i"
-}
+```iconconfig
+# In sfwbar, define the command before the layout
+define DesktopIcon = Exec("pmdesktop -f")
 ```
 
 ---
 
 ## 🖱️ 4. The Interaction System (Clicks & Mouse Wheel)
 
-The best way to use `pmdesktop` is to map the mouse wheel for fast switching between workspaces and the middle click for a visual menu.
+The best way to use `pmdesktop` is mapping the mouse wheel for fast switching and the middle click for the visual menu.
 
-**Example for `tint2`:** Add the interaction commands:
+**Example for `tint2`:**
 ```ini
-#-------------------------------------
-# Executor 1 (Workspace)
-execp = pmdesktop -t
 middle_click = pmdesktop -m
 right_click = pmdesktop -G
 scroll_up = pmdesktop -u
@@ -76,24 +72,18 @@ scroll_down = pmdesktop -d
 
 **Example for `Waybar`:**
 ```json
-"custom/pmdesktop": {
-    "exec": "pmdesktop -f",
-    "on-click-middle": "pmdesktop -m",
-    "on-click-right": "pmdesktop -G",
-    "on-scroll-up": "pmdesktop -u",
-    "on-scroll-down": "pmdesktop -d"
-}
+"on-click-middle": "pmdesktop -m",
+"on-click-right": "pmdesktop -G",
+"on-scroll-up": "pmdesktop -u",
+"on-scroll-down": "pmdesktop -d"
 ```
 
 **Example for `sfwbar`:**
-```ini
-module("pmdesktop") {
-    Command = "pmdesktop -i"
-    Action[MiddleClick] = "pmdesktop -m"
-    Action[RightClick] = "pmdesktop -G"
-    Action[ScrollUp] = "pmdesktop -u"
-    Action[ScrollDown] = "pmdesktop -d"
-}
+```iconconfig
+action[MiddleClick] = "pmdesktop -m"
+action[RightClick] = "pmdesktop -G"
+action[ScrollUp] = "pmdesktop -u"
+action[ScrollDown] = "pmdesktop -d"
 ```
 
 ---
@@ -131,14 +121,18 @@ scroll_down = pmdesktop -d
 ```
 
 ### Complete `sfwbar` block:
-```ini
-module("pmdesktop") {
-    Command = "pmdesktop -i"
-    Interval = 1000
-    Action[MiddleClick] = "pmdesktop -m"
-    Action[RightClick] = "pmdesktop -G"
-    Action[ScrollUp] = "pmdesktop -u"
-    Action[ScrollDown] = "pmdesktop -d"
+Sfwbar uses milliseconds (1000ms = 1 second).
+```iconconfig
+layout {
+  label {
+    value = DesktopIcon
+    style = "desktop_style"
+    interval = 1000
+    action[MiddleClick] = "pmdesktop -m"
+    action[RightClick] = "pmdesktop -G"
+    action[ScrollUp] = "pmdesktop -u"
+    action[ScrollDown] = "pmdesktop -d"
+  }
 }
 ```
 
@@ -149,11 +143,11 @@ module("pmdesktop") {
 `pmdesktop` features two powerful management tools:
 
 ### The Switcher Menu (`-m`)
-Triggering `pmdesktop -m` opens a dynamic `jgmenu` that detects how many desktops you have. It shows a list where the current workspace is marked with a "●" and the others with a "○", allowing to switch to another desktop. It also provides a shortcut to the GUI settings.
+Triggering `pmdesktop -m` opens a dynamic `jgmenu` that detects your active desktops. It marks the current workspace with a "●" and others with "○", allowing for instant navigation.
 
 ### Desktop Settings GUI (`-G`)
-If you are using **Openbox**, running `pmdesktop -G` launches a `yad` form that allows you to change the total number of desktops (up to 10). 
+Specifically for **Openbox**, `pmdesktop -G` launches a `yad` form to change the total number of desktops (up to 10). 
 
-* It automatically finds your `~/.config/openbox/rc.xml`.
-* It updates the `<number>` tag within the `<desktops>` section.
-* It triggers `openbox --reconfigure` instantly so the changes take effect without logging out.
+* It modifies your `~/.config/openbox/rc.xml` persistently.
+* It triggers `openbox --reconfigure` automatically.
+* Changes take effect instantly without needing to log out.
