@@ -1,4 +1,4 @@
-# ☀️ PMT2e Brightness Agent - Manual
+# PoorMan Brightness Agent - Manual
 
 `pmbrightness` is a lightweight, responsive script to monitor and adjust your screen's backlight. It dynamically detects your system's backlight utility (`light`, `brightnessctl`, or `xbacklight`) and routes commands to the right backend.
 
