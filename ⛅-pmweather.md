@@ -1,4 +1,4 @@
-# 🌤️ PMT2e Weather Agent - Manual
+# PoorMan Weather Agent - Manual
 
 `pmweather` is a unified, multilingual, and highly accurate weather monitor for your panel. It relies on the free Open-Meteo API and uses `jq` to parse data dynamically. 
 
