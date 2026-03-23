@@ -1,24 +1,24 @@
-# PMT2e Volume Agent
+# 🔊 PMT2e Volume Agent - Manual
 
-is a fast, lightweight ALSA volume executor. It provides seamless volume control, mute toggling, and on-screen notifications (`dunst`). 
+`pmvolume` is a fast, lightweight ALSA volume executor. It provides seamless volume control, mute toggling, and on-screen notifications (`dunst`). 
 
-Beyond basic volume control, it includes an advanced Configuration GUI to set your preferred mixer (like `alsamixer` or `pavucontrol`), and a powerful Sound Card Selector that automatically configures your default ALSA device on the fly.
+Beyond basic volume control, it includes an advanced Configuration GUI to set your preferred mixer, and a powerful **Sound Card & Device Selector** that automatically configures your `~/.asoundrc` for speakers, headphones, or HDMI outputs.
 
 ---
 
 ## 📦 1. Dependencies
 
 To use all the features of `pmvolume`, ensure the following packages are installed on your system:
-* `alsa-utils` (provides `amixer` for core audio controls)
+* `alsa-utils` (provides `amixer` and `aplay`)
 * `jgmenu` (for the interactive menu)
-* `yad` (for the configuration and sound card selector GUIs)
-* `dunstify` (or compatible daemon, for volume level popups)
+* `yad` (for the configuration and selector GUIs)
+* `dunstify` (or compatible daemon, for volume popups)
 
 ---
 
 ## 🚩 2. Available Flags
 
-Because volume requires dynamic adjustments, `pmvolume` has dedicated action flags designed specifically to be mapped to your mouse's scroll wheel.
+Because volume requires dynamic adjustments, `pmvolume` has dedicated action flags designed specifically for mouse wheel interaction.
 
 ### Output Flags (For Panel Polling)
 * `-t` : Outputs plain text (e.g., `50%` or `Muted`). **[DEFAULT]**
@@ -26,19 +26,19 @@ Because volume requires dynamic adjustments, `pmvolume` has dedicated action fla
 * `-i` : Outputs a standard GTK icon name based on volume level.
 
 ### Action Flags (For Mouse Clicks & Scrolling)
-* `-u` : Increase volume by the configured step (default 5%) and show a notification.
-* `-d` : Decrease volume by the configured step and show a notification.
+* `-u` : Increase volume (default 5%) and show notification.
+* `-d` : Decrease volume and show notification.
 * `-x` : Toggle mute state.
-* `-m` : Open the interactive `jgmenu` to access the mixer, card selector, and settings.
+* `-m` : Open the interactive `jgmenu`.
 * `-M` : Open your configured Audio Mixer (GUI or CLI).
-* `-S` : Open the Sound Card Selector to change your default audio device.
+* `-S` : Open the **Sound Card & Device Selector**.
 * `-c` : Open the Configuration GUI.
 
 ---
 
 ## 🖥️ 3. The Output System (Displaying Data)
 
-Start by setting up the polling output to display your current volume.
+To display the volume on your panel, set up the polling output. Choose **one** output format (`-i`, `-t`, or `-f`).
 
 **Example for `tint2`:**
 ```ini
@@ -55,23 +55,19 @@ execp = pmvolume -i
 ```
 
 **Example for `sfwbar`:**
-```ini
-module("pmvolume") {
-    Command = "pmvolume -i"
-}
+```iconconfig
+# In sfwbar, define the command before the layout
+define VolIcon = Exec("pmvolume -f")
 ```
 
 ---
 
 ## 🖱️ 4. The Interaction System (Clicks & Mouse Wheel)
 
-Volume modules shine when you map actions to the scroll wheel. We will bind the scroll wheel to volume Up (`-u`) and Down (`-d`), left click to toggle mute (`-x`), and right click to open the central menu (`-m`).
+Volume modules shine with mouse wheel mapping. We recommend `-u`/`-d` for scrolling, `-x` for left-click (mute), and `-m` for right-click (menu).
 
-**Example for `tint2`:** Add the interaction commands to your block:
+**Example for `tint2`:**
 ```ini
-#-------------------------------------
-# Executor 1 (Volume)
-execp = pmvolume -i
 left_click = pmvolume -x
 right_click = pmvolume -m
 scroll_up = pmvolume -u
@@ -80,31 +76,25 @@ scroll_down = pmvolume -d
 
 **Example for `Waybar`:**
 ```json
-"custom/pmvolume": {
-    "exec": "pmvolume -f",
-    "on-click": "pmvolume -x",
-    "on-click-right": "pmvolume -m",
-    "on-scroll-up": "pmvolume -u",
-    "on-scroll-down": "pmvolume -d"
-}
+"on-click": "pmvolume -x",
+"on-click-right": "pmvolume -m",
+"on-scroll-up": "pmvolume -u",
+"on-scroll-down": "pmvolume -d"
 ```
 
 **Example for `sfwbar`:**
-```ini
-module("pmvolume") {
-    Command = "pmvolume -i"
-    Action[LeftClick] = "pmvolume -x"
-    Action[RightClick] = "pmvolume -m"
-    Action[ScrollUp] = "pmvolume -u"
-    Action[ScrollDown] = "pmvolume -d"
-}
+```iconconfig
+action[Click] = "pmvolume -x"
+action[RightClick] = "pmvolume -m"
+action[ScrollUp] = "pmvolume -u"
+action[ScrollDown] = "pmvolume -d"
 ```
 
 ---
 
 ## 🧩 5. Putting it all together: Complete Integration
 
-Because `pmvolume` automatically sends immediate refresh signals when you use its built-in controls (`-u`, `-d`, `-x`), you can set a slightly longer interval (like 2 seconds) to save resources. The panel will still update instantly when you scroll!
+`pmvolume` sends immediate refresh signals (Signal 9 for Waybar, Signal 5 for sfwbar) when you scroll, allowing for a longer interval (2s) without losing responsiveness.
 
 ### Complete `tint2` block:
 ```ini
@@ -121,10 +111,9 @@ right_click = pmvolume -m
 scroll_up = pmvolume -u
 scroll_down = pmvolume -d
 ```
-*(⚠️ **Remember:** If you use the `-t` or `-f` flag instead of `-i`, you must set `execp_has_icon = 0` and remove `execp_cache_icon`).*
 
 ### Complete `Waybar` block:
-Notice the `"signal": 9` line. `pmvolume` specifically broadcasts signal 9 to Waybar whenever the volume changes, guaranteeing instant UI updates.
+Uses Signal 9 (`RTMIN+9`) for instant updates.
 ```json
 "custom/pmvolume": {
     "exec": "pmvolume -f",
@@ -139,14 +128,19 @@ Notice the `"signal": 9` line. `pmvolume` specifically broadcasts signal 9 to Wa
 ```
 
 ### Complete `sfwbar` block:
-```ini
-module("pmvolume") {
-    Command = "pmvolume -i"
-    Interval = 2000
-    Action[LeftClick] = "pmvolume -x"
-    Action[RightClick] = "pmvolume -m"
-    Action[ScrollUp] = "pmvolume -u"
-    Action[ScrollDown] = "pmvolume -d"
+Uses Signal 5 (`sig5`) trigger.
+```iconconfig
+layout {
+  label {
+    value = VolIcon
+    style = "volume_style"
+    interval = 2000
+    trigger = "sig5"
+    action[Click] = "pmvolume -x"
+    action[RightClick] = "pmvolume -m"
+    action[ScrollUp] = "pmvolume -u"
+    action[ScrollDown] = "pmvolume -d"
+  }
 }
 ```
 
@@ -154,20 +148,15 @@ module("pmvolume") {
 
 ## ⚙️ 6. Advanced Configuration & Features
 
-`pmvolume` includes built-in tools to manage your audio backend without touching the terminal. 
-
-### The Interactive Menu (`-m`)
-When you trigger `pmvolume -m` (e.g., via right-click on your panel), it launches a fast `jgmenu` that acts as a central hub. From this popup menu, you can instantly launch:
-1. The **Sound Card Selector**
-2. Your configured **Audio Mixer**
-3. The **Settings GUI**
+### Sound Card & Device Selector (`-S`)
+Unlike standard selectors, `pmvolume` detects both **Cards** and **Devices** (e.g., HDMI 1, HDMI 2, Analog). When you select a device:
+1. It writes a persistent `~/.asoundrc`.
+2. It targets the specific hardware device ID (e.g., `card 0, device 3`).
+3. **HDMI Fallback**: If a digital output (HDMI) lacks an ALSA mixer, `pmvolume` enters a "Fixed" state, displaying 100% and silencing errors to maintain a clean UI.
 
 ### The Configuration GUI (`-c`)
-Run `pmvolume -c` to open the settings. Here you can:
-* Select the correct **ALSA Channel** (e.g., Master, PCM, Speaker).
-* Set the **Volume Step** percentage for your scroll wheel.
-* Choose your preferred **Mixer App** (like `alsamixer` or `pavucontrol`) and define whether it's a CLI or GUI application.
+* **ALSA Channel**: Choose which control to monitor (Master, PCM, etc.).
+* **Volume Step**: Set the sensitivity for your scroll wheel.
+* **Mixer App**: Link your favorite mixer (e.g., `alsamixer` or `pavucontrol`).
 
-### The Sound Card Selector (`-S`)
-If you frequently switch between laptop speakers, HDMI output, or USB headphones, run `pmvolume -S` (or click "Card Selector" in the menu).
-This opens a `yad` dialog listing all available hardware sound cards detected by the kernel. Select one, and `pmvolume` will instantly write a new `~/.asoundrc` file to route all default ALSA audio through that specific device!
+Settings are stored in `~/.config/pmt2e/pmvolume.conf`.
