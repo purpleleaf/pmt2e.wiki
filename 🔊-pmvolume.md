@@ -1,4 +1,4 @@
-# 🔊 PMT2e Volume Agent - Manual
+# PoorMan Volume Agent - Manual
 
 `pmvolume` is a fast, lightweight ALSA volume executor. It provides seamless volume control, mute toggling, and on-screen notifications (`dunst`). 
 
