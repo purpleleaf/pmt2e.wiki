@@ -1,4 +1,4 @@
-# 🔋 PMT2e Battery Agent - Manual
+# PoorMan Battery Agent - Manual
 
 `pmbattery` is a lightweight battery monitor. It uses standard tools like `acpi` for quick polling, but dives deep into your system's raw sysfs (`/sys/class/power_supply`) to extract advanced hardware metrics like real-time Watt draw, battery health, and cycle count.
 
