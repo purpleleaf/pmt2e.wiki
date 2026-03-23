@@ -1,4 +1,4 @@
-# 🛠️ Poor Man Updater - Manual
+# PoorMan Updater - Manual
 
 `Poor Man Updater` is a universal update agent designed for your panel. It natively supports Arch Linux (official repositories and AUR) and Flatpak, but can be configured for any distribution via custom commands.
 
